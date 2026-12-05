@@ -181,9 +181,9 @@ body.nobars #top,body.nobars #penui,body.nobars #foot,body.nobars #idx{display:n
 <div id="fsh" onclick="barsTog()" title="إظهار الشريط">⌄</div>
 
 <div id="shdlg" onclick="if(event.target===this)shClose()"><div id="shbox"><h3>📤 مشاركة صفحات من الكتاب</h3><div>اختر الصفحات، ثم أنشئ ملفًا مستقلًّا تفاعليًّا بالصوت والحلول يعمل وحده.</div><div id="shrow" style="display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 0"><span style="font-size:20px;font-weight:800">من</span><span class="shnum"><input id="shf" inputmode="numeric" autocomplete="off" readonly></span><span style="font-size:20px;font-weight:800">إلى</span><span class="shnum"><input id="sht" inputmode="numeric" autocomplete="off" readonly></span></div><div id="shlistbox"></div>
-<style>#shdlg .shnum{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #b57e1e;box-shadow:0 1px 3px rgba(0,0,0,.18);cursor:pointer}
+<style>#shdlg .shnum{position:relative;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #b57e1e;box-shadow:0 1px 3px rgba(0,0,0,.18);cursor:pointer}
 #shdlg .shnum input{width:100%;border:0;background:transparent;text-align:center;font-size:24px;font-weight:800;color:#7a4a00;outline:none;cursor:pointer;padding:0}
-#shdlg .shlist{max-height:230px;overflow-y:auto;background:#fff;border:2px solid #b57e1e;border-radius:14px;margin:8px auto;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2);width:fit-content;min-width:60px;padding:0 8px}
+#shdlg .shlist{max-height:230px;overflow-y:auto;background:#fff;border:2px solid #b57e1e;border-radius:14px;position:absolute;top:calc(100% + 6px);right:50%;transform:translateX(50%);margin:0;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:999;width:fit-content;min-width:60px;padding:0 8px}
 #shdlg .shlist div{font-size:26px;font-weight:800;padding:7px 4px;cursor:pointer;color:#333;line-height:1.2}
 #shdlg .shlist div:hover{background:#ffefc4}</style><div id="shq"></div><div id="shmsg"></div><div><button onclick="shGo(1)">📤 مشاركة</button><button onclick="shGo(0)">⬇️ تنزيل الملف</button><button class="g" onclick="shClose()">إغلاق</button></div></div></div>
 <div id="main"><iframe class="c" id="c1" data-n="1" title="التهيئة ومدخل الوحدة"></iframe><iframe class="c" id="c2" data-n="2" title="نص الاستماع - سيدة نساء أهل الجنة"></iframe><iframe class="c" id="c3" data-n="3" title="نص الفهم القرائي - أبو بكر الصديق"></iframe><iframe class="c" id="c4" data-n="4" title="الاستراتيجية القرائية"></iframe>
@@ -1426,10 +1426,10 @@ function wireSh(lo,hi){var F=document.getElementById('shf'),T=document.getElemen
  if(F.dataset.w)return;F.dataset.w=1;
  function shD(s){return (''+s).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[^0-9]/g,'')}
  function clamp(inp,v){v=Math.min(hi,Math.max(lo,+v||lo));inp.value=''+v}
- function closeL(){document.getElementById('shlistbox').innerHTML=''}
+ function closeL(){document.querySelectorAll('.shlist').forEach(function(x){x.parentNode.removeChild(x)})}
  function openL(inp){closeL();var l=document.createElement('div');l.className='shlist';
-  for(var v=lo;v<=hi;v++){(function(n){var it=document.createElement('div');it.textContent=''+n;it.onclick=function(){inp.value=''+n;closeL()};l.appendChild(it)})(v)}
-  document.getElementById('shlistbox').appendChild(l);
+  for(var v=lo;v<=hi;v++){(function(n){var it=document.createElement('div');it.textContent=''+n;it.onclick=function(e){e.stopPropagation();inp.value=''+n;closeL()};l.appendChild(it)})(v)}
+  inp.parentElement.appendChild(l);
   var sel=l.children[(+inp.value||lo)-lo];if(sel){sel.style.background='#ffefc4';setTimeout(function(){sel.scrollIntoView({block:'center'})},0)}}
  [F,T].forEach(function(inp){var w=inp.parentElement;
   w.addEventListener('click',function(){if(inp.readOnly){openL(inp)}});
