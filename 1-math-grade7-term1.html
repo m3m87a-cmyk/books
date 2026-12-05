@@ -283,4 +283,46 @@ document.addEventListener('pointerdown',function(e){if(cur&&!nc.contains(e.targe
 window.addEventListener('scroll',close,{passive:true});
 ['pmf','pmh','pmt','peras'].forEach(function(i){var b=document.getElementById(i);if(b)b.addEventListener('click',close)});
 })();</script>
-</body></html>
+<style>
+#idx{left:auto!important;right:0!important;top:56px;width:33.4vw;min-width:270px;max-height:calc(100vh - 56px);border-radius:0;border-right:0;background:#ffefc4;border-color:#d9a93f}
+</style>
+<script>
+(function(){
+function ar(n){return (''+n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+var idx=document.getElementById('idx');if(!idx)return;
+var secs=[].slice.call(document.querySelectorAll('section.pg'));
+if(!secs.length)return;
+var pgnums=secs.map(function(x){var m=x.id.match(/^pgS?(\d+)$/);return m?+m[1]:null});
+var sheets=secs[0].id.indexOf('pgS')===0;
+var w=document.createElement('div');w.id='shwrap';
+w.innerHTML='<button class="btn" id="shb" style="display:block;width:100%;margin:2px 0 6px">🔗 مشاركة صفحات</button>'+
+'<div id="shform" style="display:none;padding:6px 2px;border-top:2px solid #d9a93f">'+
+'من صفحة <select id="shfrom"></select><br>إلى صفحة <select id="shto"></select>'+
+'<button class="btn" id="shgo" style="display:block;width:100%;margin-top:8px">مشاركة / تنزيل</button></div>';
+idx.insertBefore(w,idx.firstChild);
+var f=document.getElementById('shfrom'),t=document.getElementById('shto');
+pgnums.forEach(function(p,i){var lab=ar(i+1)+' ('+(sheets?'ورقة ':'صفحة ')+ar(p)+')';f.add(new Option(lab,i+1));t.add(new Option(lab,i+1))});
+t.selectedIndex=t.options.length-1;
+document.getElementById('shb').onclick=function(){var e=document.getElementById('shform');e.style.display=e.style.display==='none'?'block':'none'};
+window.__shareHTML=function(a,b){
+ if(a>b){var tmp=a;a=b;b=tmp}
+ var doc=document.documentElement.cloneNode(true);
+ [].slice.call(doc.querySelectorAll('section.pg')).forEach(function(x,i){if(i+1<a||i+1>b)x.parentNode.removeChild(x)});
+ [].slice.call(doc.querySelectorAll('#idx a')).forEach(function(x){var m=(x.getAttribute('onclick')||'').match(/goL\((?:'S)?(\d+)/);var p=m?pgnums.indexOf(+m[1])+1:0;if(p<a||p>b)x.parentNode.removeChild(x)});
+ doc.querySelector('body').className='';
+ var ix=doc.querySelector('#idx');ix.className='';
+ var cv=doc.querySelector('#pencv');if(cv)cv.className='';
+ return '<!DOCTYPE html>\n'+doc.outerHTML;
+};
+document.getElementById('shgo').onclick=function(){
+ var a=+f.value,b=+t.value;if(a>b){var tmp=a;a=b;b=tmp}
+ var html=window.__shareHTML(a,b);
+ var fname='صفحات-'+ar(a)+'-'+ar(b)+'.html';
+ var file=new File([html],fname,{type:'text/html'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:fname}).catch(function(){});}
+ else{var u=URL.createObjectURL(new Blob([html],{type:'text/html'}));var l=document.createElement('a');l.href=u;l.download=fname;document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(u)},4000);}
+ document.getElementById('idx').classList.remove('on');
+};
+})();
+</script>
+</body>
