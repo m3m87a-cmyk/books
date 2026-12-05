@@ -465,8 +465,8 @@ function addShareUI(){
   var st=document.createElement('style');
   st.textContent='#shwrap .shnum{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid #b57e1e;box-shadow:0 1px 3px rgba(0,0,0,.18);cursor:pointer}'+
   '#shwrap .shnum input{width:100%;border:0;background:transparent;text-align:center;font-size:26px;font-weight:800;color:#7a4a00;outline:none;cursor:pointer;padding:0}'+
-  '#shwrap .shlist{max-height:250px;overflow-y:auto;background:#fff;border:2px solid #b57e1e;border-radius:14px;margin:8px 0;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}'+
-  '#shwrap .shlist div{font-size:28px;font-weight:800;padding:9px 6px;cursor:pointer;color:#333;line-height:1.25}'+
+  '#shwrap .shlist{max-height:250px;overflow-y:auto;background:#fff;border:2px solid #b57e1e;border-radius:14px;margin:8px auto;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2);width:fit-content;min-width:64px;padding:0 8px}'+
+  '#shwrap .shlist div{font-size:28px;font-weight:800;padding:7px 4px;cursor:pointer;color:#333;line-height:1.2}'+
   '#shwrap .shlist div:hover{background:#ffefc4}';
   w.appendChild(st);
   var b=document.createElement('button');b.className='xc';b.id='shb';
@@ -477,7 +477,7 @@ function addShareUI(){
   row.style.cssText='display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 0 4px;direction:rtl';
   function lbl(t){var s=document.createElement('span');s.style.cssText='font-size:22px;font-weight:800';s.textContent=t;return s}
   function mkNum(id,v){var s=document.createElement('span');s.className='shnum';s.id=id;s.setAttribute('data-v',v);
-    var inp=document.createElement('input');inp.setAttribute('inputmode','numeric');inp.setAttribute('autocomplete','off');inp.readOnly=true;inp.value=ar(v);
+    var inp=document.createElement('input');inp.setAttribute('inputmode','numeric');inp.setAttribute('autocomplete','off');inp.readOnly=true;inp.value=''+v;
     s.appendChild(inp);return s}
   var nFrom=mkNum('shfrom',1),nTo=mkNum('shto',N);
   row.appendChild(lbl('\u0645\u0646'));row.appendChild(nFrom);
@@ -490,10 +490,10 @@ function addShareUI(){
   w.appendChild(b);w.appendChild(form);
   pane.insertBefore(w,pane.children[1]||null);
   function digits(s){return (''+s).replace(/[\u0660-\u0669]/g,function(c){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(c)}).replace(/[^0-9]/g,'')}
-  function setNum(s,v){v=Math.min(N,Math.max(1,+v||1));s.setAttribute('data-v',v);s.querySelector('input').value=ar(v)}
+  function setNum(s,v){v=Math.min(N,Math.max(1,+v||1));s.setAttribute('data-v',v);s.querySelector('input').value=''+v}
   function closeList(){listBox.innerHTML=''}
   function openList(s){closeList();var l=document.createElement('div');l.className='shlist';
-    for(var i=1;i<=N;i++){(function(v){var it=document.createElement('div');it.textContent=ar(v);
+    for(var i=1;i<=N;i++){(function(v){var it=document.createElement('div');it.textContent=''+v;
       it.onclick=function(){setNum(s,v);closeList()};l.appendChild(it)})(i)}
     listBox.appendChild(l);
     var cur=+s.getAttribute('data-v');var sel=l.children[cur-1];if(sel){sel.style.background='#ffefc4';setTimeout(function(){sel.scrollIntoView({block:'center'})},0)}}
@@ -507,7 +507,7 @@ function addShareUI(){
   go.onclick=function(){
     var a=+nFrom.getAttribute('data-v'),b2=+nTo.getAttribute('data-v');if(a>b2){var tmp=a;a=b2;b2=tmp}
     var html=window.__shareHTML(a,b2);
-    var fname='\u0635\u0641\u062d\u0627\u062a-'+ar(a)+'-'+ar(b2)+'.html';
+    var fname='\u0635\u0641\u062d\u0627\u062a-'+a+'-'+b2+'.html';
     var file=new File([html],fname,{type:'text/html'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:fname}).catch(function(){});}
     else{var u=URL.createObjectURL(new Blob([html],{type:'text/html'}));var l=document.createElement('a');l.href=u;l.download=fname;document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(u)},4000);}
