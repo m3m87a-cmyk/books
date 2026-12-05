@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كتاب لغتي الجميلة - الصف السادس الابتدائي - الفصل الأول 1448هـ - الكتاب الكامل (ص 12-164)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f7f3e8;color:#4a3310}
+#bar{display:flex;align-items:center;gap:8px;background:#2e7d32;color:#fff;padding:8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.25);position:relative;z-index:30;flex-wrap:wrap}
+#bar .ttl{font-weight:700;font-size:1.02rem;display:flex;align-items:center;gap:6px}
+#bar .sub2{font-size:.8rem;opacity:.92}
+#bar .sp{flex:1}
+.btn{background:#ffd54f;color:#5d3f07;border:0;border-radius:10px;padding:7px 14px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff}
+#stage{position:relative;height:calc(100% - 54px)}
+#view{width:100%;height:100%;border:0;background:#fff}
+#veil{position:absolute;inset:0;background:#f7f3e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:20;transition:opacity .3s}
+#veil.hide{opacity:0;pointer-events:none}
+.spin{width:46px;height:46px;border:5px solid #d9cba3;border-top-color:#2e7d32;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#drawer{position:absolute;top:0;bottom:0;right:0;width:min(360px,88vw);background:#fffdf4;box-shadow:-4px 0 14px rgba(0,0,0,.2);z-index:25;transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column}
+#drawer.open{transform:translateX(0)}
+#dhead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#7a4d10;color:#fff}
+#dhead b{font-size:1.15rem}
+#dhead .btn{padding:4px 12px;font-size:.85rem}
+#dlist{overflow-y:auto;flex:1;padding:8px}
+.grp{margin:10px 6px 4px;font-weight:800;color:#7a4d10;font-size:.98rem;border-bottom:2px solid #eadfbd;padding-bottom:4px}
+.row{display:flex;align-items:center;gap:8px;width:100%;text-align:right;background:#fff;border:1px solid #e7dcb8;border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer;font-family:inherit;font-size:.95rem;color:#3f2c0c}
+.row:hover{background:#fff6d9}
+.row.on{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.row .n{min-width:26px;height:26px;border-radius:50%;background:#ffd54f;color:#5d3f07;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+.row.on .n{background:#fff;color:#2e7d32}
+.row .tx{flex:1;line-height:1.5}
+.row .pg{font-size:.78rem;opacity:.8;white-space:nowrap}
+#hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(46,125,50,.92);color:#fff;padding:8px 16px;border-radius:20px;font-size:.85rem;z-index:22;transition:opacity .5s}
+#hint.gone{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="bar">
+  <button class="btn" id="tocBtn">☰ الْفِهْرِسُ</button>
+  <div class="ttl">📘 لُغَتِي الْجَمِيلَةُ <span class="sub2">الصف السادس - الفصل الأول 1448هـ - الكتاب الكامل (ص 12-164)</span></div>
+  <div class="sp"></div>
+  <button class="btn ghost" id="prevBtn">‹ السابق</button>
+  <button class="btn ghost" id="nextBtn">التالي ›</button>
+</div>
+<div id="stage">
+  <iframe id="view" title="الكتاب"></iframe>
+  <div id="veil"><div class="spin"></div><div>جارٍ فتح الصفحات...</div></div>
+  <div id="drawer">
+    <div id="dhead"><b>☰ فهرس الكتاب</b><button class="btn" id="closeBtn">إغلاق ✕</button></div>
+    <div id="dlist"></div>
+  </div>
+  <div id="hint">اضغط «الفهرس» لاختيار الدرس</div>
+</div>
+<script>
+var PARTS=[
+ '12-lughati-grade6-term1-part1.html',
+ '11-lughati-grade6-term1-part3.html',
+ '14-lughati-grade6-term1-part2.html',
+ '15-lughati-grade6-term1-part2b.html'
+];
+var TOC=[
+ {grp:'التهيئة ومدخل الوحدة (ص 12-35)'},
+ {t:'التهيئة ومدخل الوحدة',pg:'ص 12 - 35',p:0,c:'c1'},
+ {grp:'الوحدة: قُدوات ومُثُل عليا (ص 26-164)'},
+ {t:'نص الاستماع: سيدة نساء أهل الجنة',pg:'ص 36 - 40',p:0,c:'c2'},
+ {t:'نص الفهم القرائي: أبو بكر الصديق',pg:'ص 41 - 53',p:0,c:'c3'},
+ {t:'الاستراتيجية القرائية',pg:'ص 54 - 64',p:0,c:'c4'},
+ {t:'الظاهرة الإملائية: الهمزات',pg:'ص 65 - 84',p:1,c:'c1'},
+ {t:'الوظيفة النحوية: كان وأخواتها',pg:'ص 85 - 98',p:1,c:'c2'},
+ {t:'المشتقات والميزان الصرفي',pg:'ص 99 - 108',p:1,c:'c3'},
+ {t:'الرسم الكتابي: خط النسخ',pg:'ص 109 - 115',p:1,c:'c4'},
+ {t:'عمر بن الخطاب ورسول كسرى',pg:'ص 116 - 121',p:1,c:'c5'},
+ {t:'بنية النص',pg:'ص 122 - 136',p:2,c:'c1'},
+ {t:'التواصل الكتابي',pg:'ص 137 - 149',p:2,c:'c2'},
+ {t:'التواصل الشفهي',pg:'ص 150 - 155',p:3,c:'c3'},
+ {t:'الاختبار والمعجمي',pg:'ص 156 - 164',p:3,c:'c4'}
+];
+var rows=TOC.filter(function(x){return x.t});
+var view=document.getElementById('view'),veil=document.getElementById('veil'),
+    drawer=document.getElementById('drawer'),dlist=document.getElementById('dlist'),
+    hint=document.getElementById('hint');
+var cur=-1,loadedPart=-1,pendingC=null;
+var base=location.href.slice(0,location.href.lastIndexOf('/')+1);
+var n=0;
+TOC.forEach(function(it){
+ if(it.grp){var g=document.createElement('div');g.className='grp';g.textContent=it.grp;dlist.appendChild(g);return}
+ n++;var b=document.createElement('button');b.className='row';b.dataset.i=n-1;
+ b.innerHTML='<span class="n">'+n+'</span><span class="tx">'+it.t+'</span><span class="pg">'+it.pg+'</span>';
+ b.onclick=function(){go(parseInt(this.dataset.i,10));toggle(false)};
+ dlist.appendChild(b);
+});
+function toggle(open){drawer.classList.toggle('open',open);if(open){hint.classList.add('gone')}}
+document.getElementById('tocBtn').onclick=function(){toggle(!drawer.classList.contains('open'))};
+document.getElementById('closeBtn').onclick=function(){toggle(false)};
+document.getElementById('prevBtn').onclick=function(){if(cur>0)go(cur-1)};
+document.getElementById('nextBtn').onclick=function(){if(cur<rows.length-1)go(cur+1)};
+setTimeout(function(){hint.classList.add('gone')},7000);
+function go(i){
+ if(i<0||i>=rows.length)return;
+ cur=i;
+ var btns=dlist.querySelectorAll('.row');
+ for(var k=0;k<btns.length;k++){btns[k].classList.toggle('on',k===i)}
+ var it=rows[i];
+ if(loadedPart!==it.p){
+   veil.classList.remove('hide');
+   pendingC=it.c;
+   view.src=base+PARTS[it.p];
+ }else{jump(it.c)}
+}
+view.addEventListener('load',function(){
+ veil.classList.add('hide');
+ loadedPart=rows[cur]?rows[cur].p:loadedPart;
+ if(pendingC){var c=pendingC;pendingC=null;setTimeout(function(){jump(c)},350)}
+});
+function jump(c){
+ try{
+   var doc=view.contentDocument;
+   var a=doc.querySelector('a.tt[href="#'+c+'"]');
+   if(a){a.click();
+     setTimeout(function(){try{
+       var idx=doc.getElementById('idx');
+       if(idx){var r=idx.getBoundingClientRect();if(r.width>0&&r.height>0){idx.click()}}
+     }catch(e){}},400);
+     return;
+   }
+ }catch(e){}
+ try{view.contentWindow.location.hash='#'+c}catch(e){}
+}
+go(0);
+</script>
+</body>
+</html>
