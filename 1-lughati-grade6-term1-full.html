@@ -52,7 +52,7 @@ html,body{height:100%;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:
   <button class="btn" id="tocBtn">☰ الْفِهْرِسُ</button>
   <button class="btn ghost" id="shBtn">📤 مشاركة</button>
   <button class="btn ghost" id="penBtn">✏️ الْقَلَمُ</button>
-  <div class="ttl" title="إصدار 9">لغتي - الصف السادس - ف1</div>
+  <div class="ttl" title="إصدار 10">لغتي - الصف السادس - ف1</div>
 </div>
 <div id="stage">
   <div id="err"><div id="errmsg"></div><button class="btn" id="retryBtn">إعادة المحاولة</button></div>
@@ -150,6 +150,7 @@ function fitFoot(d){try{var e=d.getElementById('foot');if(!e||!e.clientWidth)ret
 function hookPart(){try{
  var w=view.contentWindow,d=view.contentDocument;if(!d||!d.body)return;
  fitFoot(d);
+ if(!d.getElementById('penfix')){var ps=d.createElement('style');ps.id='penfix';ps.textContent='html body #penui .cl{width:30px!important;height:30px!important;min-width:30px!important;border:3px solid #fff!important;box-shadow:0 0 0 2px #666!important;flex:0 0 auto}html body #penui .cl.sel{box-shadow:0 0 0 5px #000!important;transform:scale(1.15)}#penui button{touch-action:manipulation!important;-webkit-tap-highlight-color:transparent}#penui,#penfab{z-index:2147483000!important}#pencv{touch-action:none!important}';d.head.appendChild(ps)}
  if(!d.getElementById('bkfix')){var st=d.createElement('style');st.id='bkfix';st.textContent='#top,#fsh{display:none!important}body{padding-top:0!important}#foot{display:flex!important;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;direction:rtl;text-align:center}#foot span{flex:0 0 auto}#foot{height:44px!important;min-height:44px!important;background:#1b5e20!important;font-weight:800!important;padding:0 6px!important;box-sizing:border-box!important;overflow:hidden!important}';d.head.appendChild(st);
   var f=d.getElementById('foot');if(f){f.innerHTML='<span style="color:#ffe082">إعداد الأستاذ محمد عبدالقادر البحيري</span><span style="color:#80deea">0567717618</span><span style="color:#f8bbd0">m3m87a@gmail.com</span>'}}
  var wins=[w];d.querySelectorAll('iframe.c').forEach(function(f){try{if(f.contentWindow&&f.contentDocument&&f.contentDocument.body)wins.push(f.contentWindow)}catch(e){}});
