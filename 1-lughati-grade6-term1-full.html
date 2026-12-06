@@ -3,12 +3,12 @@
 <head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>كتاب لغتي الجميلة - الصف السادس الابتدائي - الفصل الأول 1448هـ - الكتاب الكامل (ص 1-165) - إصدار 6 - ٥ ديسمبر ٩:٢٠م</title>
+<title>كتاب لغتي الجميلة - الصف السادس الابتدائي - الفصل الأول 1448هـ - الكتاب الكامل (ص 1-165) - إصدار 7 - ٥ ديسمبر ٩:٢٠م</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f7f3e8;color:#4a3310}
-#bar{display:flex;align-items:center;gap:8px;background:#2e7d32;color:#fff;padding:8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.25);position:relative;z-index:30;flex-wrap:wrap}
-#bar .ttl{font-weight:700;font-size:1.02rem;display:flex;align-items:center;gap:6px}
+#bar{display:flex;align-items:center;gap:8px;background:#2e7d32;color:#fff;padding:8px 10px;flex-wrap:nowrap;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.25);position:relative;z-index:30;flex-wrap:wrap}
+#bar .ttl{font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;display:flex;align-items:center;gap:6px}
 #bar .sub2{font-size:.8rem;opacity:.92}
 #bar .sp{flex:1}
 .btn{background:#ffd54f;color:#5d3f07;border:0;border-radius:10px;padding:7px 14px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit}
@@ -49,8 +49,9 @@ html,body{height:100%;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:
 <body>
 <div id="bar">
   <button class="btn" id="tocBtn">☰ الْفِهْرِسُ</button>
-  <div class="ttl">لغتي 6 · ص1-165 · <small style="opacity:1;font-weight:700">إصدار 6</small></div>
   <button class="btn ghost" id="shBtn">📤</button>
+  <button class="btn ghost" id="penBtn">✏️ الْقَلَمُ</button>
+  <div class="ttl" title="إصدار 7">لغتي - الصف السادس - ف1</div>
 </div>
 <div id="stage">
   <div id="err"><div id="errmsg"></div><button class="btn" id="retryBtn">إعادة المحاولة</button></div>
@@ -142,7 +143,18 @@ window.bookShare=function(){M.textContent='';d.classList.add('open')};
 })();
 document.getElementById('shBtn').onclick=function(){window.bookShare()};
 
-function go(i){
+
+function hookPart(){try{
+ var w=view.contentWindow,d=view.contentDocument;if(!d||!d.body)return;
+ if(!d.getElementById('bkfix')){var st=d.createElement('style');st.id='bkfix';st.textContent='#top,#fsh{display:none!important}body{padding-top:0!important}#foot{display:flex!important;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;direction:rtl;text-align:center}#foot span{flex:0 0 auto}';d.head.appendChild(st);
+  var f=d.getElementById('foot');if(f){f.innerHTML='<span style="color:#ffe082">إعداد الأستاذ محمد عبدالقادر البحيري</span><span style="color:#80deea">0567717618</span><span style="color:#f8bbd0">m3m87a@gmail.com</span>'}}
+ var wins=[w];d.querySelectorAll('iframe.c').forEach(function(f){try{if(f.contentWindow&&f.contentDocument&&f.contentDocument.body)wins.push(f.contentWindow)}catch(e){}});
+ wins.forEach(function(x){try{if(x.__stopHook)return;x.__stopHook=1;x.document.addEventListener('pointerdown',function(e){var t=e.target;if(t&&t.closest&&t.closest('.spkb,.wordbig,.sp,[onclick*="speak"]'))return;[w].concat(wins).forEach(function(y){try{if(y.stopSpeak)y.stopSpeak()}catch(er){}})},true)}catch(e){}});
+}catch(e){}}
+function stopAllSpeech(){try{var w=view.contentWindow;[w].forEach(function(y){if(y.stopSpeak)y.stopSpeak()});view.contentDocument.querySelectorAll('iframe.c').forEach(function(f){try{if(f.contentWindow.stopSpeak)f.contentWindow.stopSpeak()}catch(e){}})}catch(e){}}
+setInterval(hookPart,1500);
+document.getElementById('penBtn').onclick=function(){try{view.contentWindow.penBtn()}catch(e){}};
+function go(i){stopAllSpeech();
  if(i<0||i>=rows.length)return;
  cur=i;
  var btns=dlist.querySelectorAll('.row');
