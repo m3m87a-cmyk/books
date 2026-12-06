@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>كتاب لغتي الجميلة - الصف السادس الابتدائي - الفصل الأول 1448هـ - الكتاب الكامل (ص 1-165) - إصدار 4 - ٥ ديسمبر ٩:٢٠م</title>
+<title>كتاب لغتي الجميلة - الصف السادس الابتدائي - الفصل الأول 1448هـ - الكتاب الكامل (ص 1-165) - إصدار 5 - ٥ ديسمبر ٩:٢٠م</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f7f3e8;color:#4a3310}
@@ -49,7 +49,7 @@ html,body{height:100%;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:
 <body>
 <div id="bar">
   <button class="btn" id="tocBtn">☰ الْفِهْرِسُ</button>
-  <div class="ttl">لغتي 6 · ص1-165 · <small style="opacity:1;font-weight:700">إصدار 4</small></div>
+  <div class="ttl">لغتي 6 · ص1-165 · <small style="opacity:1;font-weight:700">إصدار 5</small></div>
   <button class="btn ghost" id="shBtn">📤</button>
   <button class="btn ghost" id="prevBtn">‹</button>
   <button class="btn ghost" id="nextBtn">›</button>
@@ -122,7 +122,30 @@ function loadPart(p){
  tmo=setTimeout(function(){if(loading){loading=false;showErr('تعذّر تحميل هذا الجزء من الكتاب. تأكد من الاتصال ثم اضغط إعادة المحاولة (الملف كبير، قد يستغرق دقيقة على الجوال).')}},150000);
 }
 document.getElementById('retryBtn').onclick=function(){if(cur>=0&&rows[cur]&&rows[cur].p!==undefined){loadedPart=-1;pendingC=rows[cur].c;loadPart(rows[cur].p)}};
-document.getElementById('shBtn').onclick=function(){try{view.contentWindow.shOpen()}catch(e){toggle(true)}};
+var SHP=[[12,64],[65,121],[122,164]];
+(function(){
+var st=document.createElement('style');st.textContent='#bsh{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;display:none;align-items:center;justify-content:center;font-family:inherit}#bsh.open{display:flex}#bsh .bx{background:#fffaf0;border-radius:18px;width:min(92vw,420px);padding:16px;direction:rtl;box-shadow:0 8px 30px rgba(0,0,0,.35)}#bsh h3{margin:0 0 6px;color:#b5651d;font-size:1.25rem}#bsh p{margin:0 0 10px;font-size:.9rem;color:#5a4a3a}#bsh .rw{display:flex;gap:14px;align-items:center;justify-content:center;margin:8px 0 12px}#bsh .cw{position:relative}#bsh .ci{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid #b57e1e;text-align:center;font-size:24px;font-weight:800;color:#7a4a00;font-family:inherit;cursor:pointer;padding:0}#bsh .ls{position:absolute;top:62px;left:50%;transform:translateX(-50%);width:84px;max-height:170px;overflow:auto;background:#fff;border:2px solid #b57e1e;border-radius:12px;z-index:3;text-align:center}#bsh .ls div{padding:6px;font-weight:700;color:#7a4a00;cursor:pointer}#bsh .bt{border:2px solid #e8a13a;background:#fff;color:#7a4d10;border-radius:12px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;margin:0 3px}#bsh .bt.pr{background:#e8a13a;color:#fff}#bsh .ms{min-height:22px;margin:8px 0;font-size:.9rem;color:#2e7d32;text-align:center}';document.head.appendChild(st);
+var d=document.createElement('div');d.id='bsh';d.innerHTML='<div class="bx"><h3>📤 مشاركة صفحات من الكتاب</h3><p>اختر الصفحات من 12 إلى 164. يُجهَّز ملف مستقل تفاعلي بالصوت والحلول لكل جزء تقع فيه صفحاتك.</p><div class="rw"><span>من</span><div class="cw"><input class="ci" id="bshf" readonly value="12"></div><span>إلى</span><div class="cw"><input class="ci" id="bsht" readonly value="164"></div></div><div class="ms" id="bshm"></div><div style="text-align:center"><button class="bt pr" id="bshg">📤 مشاركة</button><button class="bt" id="bshd">⬇ تنزيل الملف</button><button class="bt" id="bshc">إغلاق</button></div></div>';document.body.appendChild(d);
+var F=d.querySelector('#bshf'),T=d.querySelector('#bsht'),M=d.querySelector('#bshm');
+function cl(){d.querySelectorAll('.ls').forEach(function(x){x.remove()})}
+[F,T].forEach(function(i){i.onclick=function(e){e.stopPropagation();var o=i.parentNode.querySelector('.ls');cl();if(o)return;var l=document.createElement('div');l.className='ls';for(var v=12;v<=164;v++){(function(n){var it=document.createElement('div');it.textContent=''+n;it.onclick=function(ev){ev.stopPropagation();i.value=''+n;cl()};l.appendChild(it)})(v)}i.parentNode.appendChild(l);var s=l.children[(+i.value)-12];if(s){s.style.background='#ffefc4';setTimeout(function(){s.scrollIntoView({block:'center'})},0)}}});
+d.querySelector('.bx').onclick=cl;
+d.querySelector('#bshc').onclick=function(){d.classList.remove('open');cl()};
+function run(share){var a=+F.value,b=+T.value;if(a>b){var t=a;a=b;b=t}
+ var jobs=[];SHP.forEach(function(p,i){var x=Math.max(a,p[0]),y=Math.min(b,p[1]);if(x<=y)jobs.push([i,x,y])});
+ var k=0;M.style.color='#2e7d32';
+ function next(){if(k>=jobs.length){M.textContent='تم تجهيز '+jobs.length+' ملف.';return}
+  var j=jobs[k++];M.textContent='جارٍ تجهيز الملف '+k+' من '+jobs.length+'...';
+  var fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-9999px;top:0;width:412px;height:700px;border:0';
+  var to=setTimeout(function(){M.style.color='#b71c1c';M.textContent='تعذر تحميل الجزء. حاول مرة أخرى.';fr.remove()},150000);
+  fr.onload=function(){if(fr.src==='about:blank')return;clearTimeout(to);setTimeout(function(){try{var w=fr.contentWindow,dd=fr.contentDocument;w.shOpen();dd.getElementById('shf').value=j[1];dd.getElementById('sht').value=j[2];w.shGo(share&&jobs.length===1);setTimeout(function(){fr.remove();next()},jobs.length>1?6000:1500)}catch(e){M.style.color='#b71c1c';M.textContent='تعذر تجهيز الملف.';fr.remove()}},1500)};
+  fr.src=base+PARTS[j[0]];document.body.appendChild(fr)}
+ next()}
+d.querySelector('#bshg').onclick=function(){run(true)};d.querySelector('#bshd').onclick=function(){run(false)};
+window.bookShare=function(){M.textContent='';d.classList.add('open')};
+})();
+document.getElementById('shBtn').onclick=function(){window.bookShare()};
+
 function go(i){
  if(i<0||i>=rows.length)return;
  cur=i;
@@ -140,7 +163,7 @@ view.addEventListener('load',function(){
  try{
   var d=view.contentDocument,ib=d.getElementById('idxb');
   if(ib){ib.onclick=function(e){e.preventDefault();toggle(true)};ib.textContent='☰ فهرس الكتاب كاملا'}
-  var w=view.contentWindow,so=w.shOpen;if(so&&!so.fx){w.shOpen=function(){so.apply(w,arguments);try{d.querySelectorAll('#shq button').forEach(function(b){b.textContent=b.textContent.replace(/([^\s])(ص\s*\d+\s*-\s*\d+)\s*$/,'$1  $2')})}catch(e){}};w.shOpen.fx=1}
+  var w=view.contentWindow,so=w.shOpen;if(so&&!so.fx){w.shOpen=function(){window.bookShare()};w.shOpen.fx=1}if(0){w.shOpen=function(){so.apply(w,arguments);try{d.querySelectorAll('#shq button').forEach(function(b){b.textContent=b.textContent.replace(/([^\s])(ص\s*\d+\s*-\s*\d+)\s*$/,'$1  $2')})}catch(e){}};w.shOpen.fx=1}
  }catch(e){}
  loadedPart=rows[cur]?rows[cur].p:loadedPart;
  if(pendingC){var c=pendingC;pendingC=null;setTimeout(function(){jump(c)},350)}
