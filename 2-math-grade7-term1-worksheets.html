@@ -355,14 +355,18 @@ document.getElementById('shgo').onclick=function(){
 #top #bShare{background:#ef6c00!important}
 #top #bPen,#top #penb{background:#8e24aa!important}
 @media(max-width:520px){#top button,#top #idxb,#top #penb,#top #bShare{padding:0 7px!important;font-size:13px!important}#top .ttl,#top .c{font-size:12px!important}}
-#bFs,#fsb,#top #score,#top #scorebadge{display:none!important}
-#top #idxb::before,#top #fsb::before{content:none!important}
+#top #score,#top #scorebadge{display:none!important}
+#top #bFs,#top #fsb{display:inline-flex!important;align-items:center!important;background:#00897b!important;font-size:15px!important;padding:0 10px!important;height:34px!important;color:#fff!important;font-weight:800!important}
+#top #bFs span{display:none!important}
+#top #fsb{font-size:0!important;padding:0 12px!important}
+#top #fsb::before{content:'⛶'!important;font-size:20px!important;line-height:1}
+#top #idxb::before{content:none!important}
 #top #idxb,#top #penb,#top #bShare{font-size:15px!important;padding:0 10px!important;height:34px!important;font-weight:800!important;color:#fff!important}
 #top .ttl,#top .c{color:#ffeb3b!important;font-weight:800!important;font-size:clamp(13px,3.6vw,20px)!important;text-shadow:0 1px 2px #0006}
 #top .c,#top .ttl{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-#bot,#foot{background:#1b5e20!important;height:44px!important;min-height:44px!important;line-height:1!important;display:flex!important;justify-content:space-between!important;align-items:center!important;padding:0 6px!important;gap:6px!important;box-sizing:border-box!important;font-size:clamp(9px,2.6vw,22px)!important;font-weight:800!important;white-space:nowrap!important;overflow:hidden!important;direction:rtl!important}
+#bot,#foot{background:#1b5e20!important;height:44px!important;min-height:44px!important;line-height:1!important;display:flex!important;justify-content:center!important;align-items:center!important;padding:0 12px!important;gap:14px!important;box-sizing:border-box!important;font-size:clamp(9px,2.6vw,22px)!important;font-weight:800!important;white-space:nowrap!important;overflow:hidden!important;direction:rtl!important}
 #bot .nm,#foot span:nth-of-type(1){color:#ffd54f!important}
 #bot .ph,#foot span:nth-of-type(2){color:#69f0ae!important}
 #bot .em,#foot span:nth-of-type(3){color:#82b1ff!important}
 #bot a{font-size:inherit!important}
-</style><script id="shjs">(function(){var b=document.getElementById('bShare');if(!b)return;b.onclick=async function(){var u=location.href.split('#')[0],t=document.title;try{if(navigator.share){await navigator.share({title:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);alert('تم نسخ رابط الكتاب')}catch(e){prompt('انسخ رابط الكتاب',u)}}})();(function(){function fit(){var e=document.getElementById('bot')||document.getElementById('foot');if(!e||!e.clientWidth)return;var lo=8,hi=26,m=0;while(lo<=hi){m=(lo+hi)>>1;e.style.setProperty('font-size',m+'px','important');var w=0,k=e.children;for(var i=0;i<k.length;i++)w+=k[i].getBoundingClientRect().width;if(w+14*Math.max(0,k.length-1)<=e.clientWidth-16)lo=m+1;else hi=m-1}e.style.setProperty('font-size',Math.max(8,hi)+'px','important')}window.addEventListener('resize',fit);window.addEventListener('load',fit);setInterval(fit,1500);setTimeout(fit,300)})();</script></body></html>
+</style><script id="shjs">(function(){var b=document.getElementById('bShare');if(!b)return;b.onclick=async function(){var u=location.href.split('#')[0],t=document.title;try{if(navigator.share){await navigator.share({title:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(u);alert('تم نسخ رابط الكتاب')}catch(e){prompt('انسخ رابط الكتاب',u)}}})();(function(){function fit(){var e=document.getElementById('bot')||document.getElementById('foot');if(!e||!e.clientWidth)return;var lo=8,hi=26,m=0;while(lo<=hi){m=(lo+hi)>>1;e.style.setProperty('font-size',m+'px','important');var w=0,k=e.children;for(var i=0;i<k.length;i++)w+=k[i].getBoundingClientRect().width;if(w+14*Math.max(0,k.length-1)<=e.clientWidth-30)lo=m+1;else hi=m-1}e.style.setProperty('font-size',Math.max(8,hi)+'px','important')}window.addEventListener('resize',fit);window.addEventListener('load',fit);setInterval(fit,1500);setTimeout(fit,300)})();</script></body></html>
