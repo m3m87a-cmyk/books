@@ -14,6 +14,7 @@ html,body{height:100%;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:
 .btn{background:#ffd54f;color:#5d3f07;border:0;border-radius:10px;padding:7px 14px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit}
 .btn:active{transform:scale(.96)}
 .btn.ghost{background:rgba(255,255,255,.16);color:#fff}
+#tocBtn{background:#1565c0!important;color:#fff!important}#shBtn{background:#ef6c00!important;color:#fff!important}#penBtn{background:#8e24aa!important;color:#fff!important}#bar .btn{font-weight:800}#bar .ttl{color:#ffeb3b;font-size:clamp(13px,3.6vw,20px);font-weight:800;flex:1;justify-content:center}
 #stage{position:relative;height:calc(100% - 54px)}
 #view{width:100%;height:100%;border:0;background:#fff}
 #veil{position:absolute;inset:0;background:#f7f3e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:20;transition:opacity .3s}
@@ -49,9 +50,9 @@ html,body{height:100%;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:
 <body>
 <div id="bar">
   <button class="btn" id="tocBtn">☰ الْفِهْرِسُ</button>
-  <button class="btn ghost" id="shBtn">📤</button>
+  <button class="btn ghost" id="shBtn">📤 مشاركة</button>
   <button class="btn ghost" id="penBtn">✏️ الْقَلَمُ</button>
-  <div class="ttl" title="إصدار 7">لغتي - الصف السادس - ف1</div>
+  <div class="ttl" title="إصدار 8">لغتي - الصف السادس - ف1</div>
 </div>
 <div id="stage">
   <div id="err"><div id="errmsg"></div><button class="btn" id="retryBtn">إعادة المحاولة</button></div>
@@ -144,9 +145,11 @@ window.bookShare=function(){M.textContent='';d.classList.add('open')};
 document.getElementById('shBtn').onclick=function(){window.bookShare()};
 
 
+function fitFoot(d){try{var e=d.getElementById('foot');if(!e||!e.clientWidth)return;var lo=8,hi=26,m;while(lo<=hi){m=(lo+hi)>>1;e.style.setProperty('font-size',m+'px','important');var w=0,k=e.children;for(var i=0;i<k.length;i++)w+=k[i].getBoundingClientRect().width;if(w+14*Math.max(0,k.length-1)<=e.clientWidth-16)lo=m+1;else hi=m-1}e.style.setProperty('font-size',Math.max(8,hi)+'px','important')}catch(x){}}
 function hookPart(){try{
  var w=view.contentWindow,d=view.contentDocument;if(!d||!d.body)return;
- if(!d.getElementById('bkfix')){var st=d.createElement('style');st.id='bkfix';st.textContent='#top,#fsh{display:none!important}body{padding-top:0!important}#foot{display:flex!important;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;direction:rtl;text-align:center}#foot span{flex:0 0 auto}';d.head.appendChild(st);
+ fitFoot(d);
+ if(!d.getElementById('bkfix')){var st=d.createElement('style');st.id='bkfix';st.textContent='#top,#fsh{display:none!important}body{padding-top:0!important}#foot{display:flex!important;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;direction:rtl;text-align:center}#foot span{flex:0 0 auto}#foot{height:44px!important;min-height:44px!important;background:#1b5e20!important;font-weight:800!important;padding:0 6px!important;box-sizing:border-box!important;overflow:hidden!important}';d.head.appendChild(st);
   var f=d.getElementById('foot');if(f){f.innerHTML='<span style="color:#ffe082">إعداد الأستاذ محمد عبدالقادر البحيري</span><span style="color:#80deea">0567717618</span><span style="color:#f8bbd0">m3m87a@gmail.com</span>'}}
  var wins=[w];d.querySelectorAll('iframe.c').forEach(function(f){try{if(f.contentWindow&&f.contentDocument&&f.contentDocument.body)wins.push(f.contentWindow)}catch(e){}});
  wins.forEach(function(x){try{if(x.__stopHook)return;x.__stopHook=1;x.document.addEventListener('pointerdown',function(e){var t=e.target;if(t&&t.closest&&t.closest('.spkb,.wordbig,.sp,[onclick*="speak"]'))return;[w].concat(wins).forEach(function(y){try{if(y.stopSpeak)y.stopSpeak()}catch(er){}})},true)}catch(e){}});
