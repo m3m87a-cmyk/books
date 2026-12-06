@@ -217,7 +217,7 @@ html{--bh:100px!important}@media (min-width:760px){html{--bh:60px!important}}
 #csh #csc{width:100%;background:#1a73e8;color:#fff;border:0;border-radius:10px;font-family:inherit;font-size:19px;font-weight:800;padding:8px 14px;cursor:pointer}
 #csh #csm{color:#1b5e20;font-weight:800;margin:0;font-size:14px}#csh #csm:empty{display:none}
 #pc{position:fixed!important;right:var(--fabright,14px)!important;left:auto!important;bottom:auto!important;top:var(--fabtop,70px)!important}
-#pc{padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:0!important;line-height:0!important;overflow:hidden}
+#pc{padding:0!important;align-items:center!important;justify-content:center!important;font-size:0!important;line-height:0!important;overflow:hidden}
 #pc svg{width:74%;height:74%;display:block;fill:none;stroke:rgba(233,30,99,.78);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #pc.on,#pc.act,body.penon #pc{background:#fce4ec!important;border-color:#2e7d32!important;color:inherit!important}
 #pc:not(.show):not(.on):not(.act):not([class*=show]){}
@@ -300,7 +300,8 @@ function penUX(){
  var st=document.createElement('style');st.id='ovux';
  st.textContent="html body.pcol #pen.v:not([style*='display: none']),html body.pcol #pen,html body.pcol #penui.on.v,html body.pcol #penui,html body.pcol #pal{display:none!important}"
  +"html body #top #"+pid+".pbon.pbon.pbon{box-shadow:0 0 0 3px #2e7d32!important;position:relative}"
- +"html body #top #"+pid+".pbon.pbon.pbon::after{content:'';position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;background:#2e7d32;border:2px solid #fff}";
+ +"html body #top #"+pid+".pbon.pbon.pbon::after{content:'';position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;background:#2e7d32;border:2px solid #fff}"
+ +(tpl?"html body:not(.penon) #"+fid+"{display:none!important}":"");
  document.head.appendChild(st);
  window.addEventListener('pointerup',function(e){var t=e.target;if(t&&t.closest&&t.closest('#numc button')){setTimeout(function(){var c=$('numc');if(c){if(tpl)c.remove();else c.style.display='none'};col(true)},30)}},true);
  window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
@@ -312,8 +313,8 @@ function penUX(){
  window.addEventListener('pointerdown',function(e){var t=e.target;if(!isOn()||B.classList.contains('pcol')||!t||!t.closest)return;
   if(t.closest(SEL+',#numc,#'+fid+',#'+pid+',#'+CFG.ids.idx+',#'+CFG.ids.fs+',#top'))return;col(true)},true);
  window.addEventListener('touchstart',function(e){var t=e.target;if(!isOn()||B.classList.contains('pcol')||!t||!t.closest)return;if(t.closest(SEL+',#numc,#'+fid+',#'+pid+',#'+CFG.ids.idx+',#'+CFG.ids.fs+',#top'))return;col(true)},{capture:true,passive:true});
- setInterval(function(){var pb=$(pid),f=$(fid);if(!isOn())col(false);
-  if(pb){var a=tpl?isOn():!!(isOn()||(f&&(f.classList.contains('act')||f.classList.contains('on'))));pb.classList.toggle('pbon',!!a)}},200);
+ setInterval(function(){var pb=$(pid),f=$(fid);if(!isOn()){col(false);var nn=$('numc');if(nn){if(tpl)nn.remove();else nn.style.display='none'}}
+  if(pb){var a=tpl?isOn():(f&&getComputedStyle(f).display!=='none');pb.classList.toggle('pbon',!!a)}},200);
 }
 function init(){build();pen();fabIcon();penUX();deep();applyMute();anchor();setInterval(anchor,200);window.addEventListener('resize',anchor)}
 if(document.readyState==='complete')setTimeout(init,50);else window.addEventListener('load',function(){setTimeout(init,50)});
