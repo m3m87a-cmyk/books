@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>كتاب لغتي الجميلة - الصف السادس الابتدائي - الفصل الأول 1448هـ - الكتاب الكامل (ص 1-165) - إصدار 3 - ٥ ديسمبر ٩:٢٠م</title>
+<title>كتاب لغتي الجميلة - الصف السادس الابتدائي - الفصل الأول 1448هـ - الكتاب الكامل (ص 1-165) - إصدار 4 - ٥ ديسمبر ٩:٢٠م</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f7f3e8;color:#4a3310}
@@ -49,7 +49,7 @@ html,body{height:100%;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:
 <body>
 <div id="bar">
   <button class="btn" id="tocBtn">☰ الْفِهْرِسُ</button>
-  <div class="ttl">لغتي 6 · ص1-165 · <small style="opacity:1;font-weight:700">إصدار 3</small></div>
+  <div class="ttl">لغتي 6 · ص1-165 · <small style="opacity:1;font-weight:700">إصدار 4</small></div>
   <button class="btn ghost" id="shBtn">📤</button>
   <button class="btn ghost" id="prevBtn">‹</button>
   <button class="btn ghost" id="nextBtn">›</button>
@@ -76,7 +76,7 @@ var TOC=[
  {t:'الغلاف والمقدمة والفهرس',pg:'ص 1 - 11',img:'pfront'},
  {grp:'التهيئة ومدخل الوحدة (ص 12-35)'},
  {t:'التهيئة ومدخل الوحدة',pg:'ص 12 - 35',p:0,c:'c1'},
- {grp:'الوحدة: قُدوات ومُثُل عليا (ص 26-164)'},
+ {grp:'الوحدة الأولى: قُدُوَاتُُ وَمُثُلُُ عُلْيَا (ص 26-164)'},
  {t:'نص الاستماع: سيدة نساء أهل الجنة',pg:'ص 36 - 40',p:0,c:'c2'},
  {t:'نص الفهم القرائي: أبو بكر الصديق',pg:'ص 41 - 53',p:0,c:'c3'},
  {t:'الاستراتيجية القرائية',pg:'ص 54 - 64',p:0,c:'c4'},
@@ -140,6 +140,7 @@ view.addEventListener('load',function(){
  try{
   var d=view.contentDocument,ib=d.getElementById('idxb');
   if(ib){ib.onclick=function(e){e.preventDefault();toggle(true)};ib.textContent='☰ فهرس الكتاب كاملا'}
+  var w=view.contentWindow,so=w.shOpen;if(so&&!so.fx){w.shOpen=function(){so.apply(w,arguments);try{d.querySelectorAll('#shq button').forEach(function(b){b.textContent=b.textContent.replace(/([^\s])(ص\s*\d+\s*-\s*\d+)\s*$/,'$1  $2')})}catch(e){}};w.shOpen.fx=1}
  }catch(e){}
  loadedPart=rows[cur]?rows[cur].p:loadedPart;
  if(pendingC){var c=pendingC;pendingC=null;setTimeout(function(){jump(c)},350)}
