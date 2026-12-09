@@ -127,6 +127,10 @@ html{font-size:clamp(15px,1.6vw + 7px,26px)}
 .snd.sm{width:2.2rem;height:2.2rem;min-width:2.2rem;font-size:1.2rem;align-self:center}
 .vr{grid-template-columns:auto 1fr 1fr}
 .opt.pk.sel{background:#ffe082;border-color:#f57f17}
+/* verse on ONE line (user rule): both hemistichs together, never split */
+.vr,.vr.x{display:flex!important;flex-wrap:nowrap!important;gap:.6em!important;justify-content:center;align-items:center;white-space:nowrap;font-size:clamp(.72rem,3.7vw,1.4rem)!important}
+.hf{display:inline!important;text-align:inherit!important;white-space:nowrap}
+.vr .snd.sm{flex:0 0 auto}
 
 </style></head><body>
 <div id="top"><button id="bIdx"></button><button id="bPen"></button><button id="bFs"></button><div class="ttl">لغتي - الصف الثاني الابتدائي - الفصل الأول 2026</div></div>
